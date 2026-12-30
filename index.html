@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fio | Central de atendimento</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Fio</div>
+    <span class="section-name">Central de atendimento</span>
+    <span class="mode" id="mode">Demonstração</span>
+    <button id="settings" class="secondary">Configurar assistente</button>
+  </header>
+  <main>
+    <aside aria-label="Fila de atendimento">
+      <div class="queue-top">
+        <h1>Conversas <span id="count"></span></h1>
+        <input id="search" type="search" placeholder="Buscar por nome ou mensagem" aria-label="Buscar conversas">
+        <div class="filters" aria-label="Filtrar conversas" role="group">
+          <button data-filter="all" aria-pressed="true">Todas</button>
+          <button data-filter="waiting" aria-pressed="false">Na fila</button>
+          <button data-filter="human" aria-pressed="false">Assumidas</button>
+          <button data-filter="bot" aria-pressed="false">IA</button>
+        </div>
+      </div>
+      <div id="threads"></div>
+      <div class="explain" id="explain">Simulação com clientes fictícios. A IA usa respostas da base local e nenhuma mensagem sai da página.</div>
+    </aside>
+    <section class="conversation" aria-label="Conversa">
+      <header class="chat-top">
+        <button id="back" class="secondary">Voltar à fila</button>
+        <div class="portrait" id="avatar"></div>
+        <div class="contact">
+          <h2 id="contact"></h2>
+          <div id="owner"></div>
+        </div>
+        <button id="handoff" class="primary"></button>
+      </header>
+      <div id="messages" role="log" aria-label="Histórico da conversa" aria-live="polite"></div>
+      <div class="composer">
+        <div id="tools">
+          <span id="sender"></span>
+          <button id="simulate" class="text-button">Simular cliente</button>
+        </div>
+        <form id="compose">
+          <input id="message" required maxlength="600" autocomplete="off" aria-label="Mensagem">
+          <button id="send" class="primary" type="submit">Enviar</button>
+        </form>
+        <p id="notice" role="status"></p>
+      </div>
+    </section>
+    <section class="knowledge" aria-label="Base de conhecimento">
+      <div class="knowledge-top">
+        <h2>Base de respostas</h2>
+        <p id="knowledge-hint">A assistência automática procura uma resposta nestas perguntas frequentes.</p>
+        <input id="faq-search" type="search" aria-label="Pesquisar na base de respostas" placeholder="Pesquisar na base">
+      </div>
+      <div id="faq"></div>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-heading">
+    <form id="identity">
+      <h2 id="dialog-heading">Identidade do assistente</h2>
+      <label>Nome <input id="bot-name" maxlength="32" required></label>
+      <label>Tom de voz
+        <select id="tone">
+          <option value="acolhedor">Acolhedor</option>
+          <option value="direto">Direto</option>
+          <option value="formal">Formal</option>
+        </select>
+      </label>
+      <label>Orientações adicionais
+        <textarea rows="3" id="rules" maxlength="240" placeholder="Ex.: Prefira frases curtas."></textarea>
+      </label>
+      <p id="settings-note"></p>
+      <div class="actions">
+        <button type="button" id="cancel" class="secondary">Cancelar</button>
+        <button type="submit" class="primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+  <template id="thread">
+    <button class="thread">
+      <span class="portrait"></span>
+      <span class="summary">
+        <strong></strong>
+        <span class="preview"></span>
+        <span class="flag"></span>
+      </span>
+      <time></time>
+    </button>
+  </template>
+  <template id="bubble">
+    <article class="bubble">
+      <div class="author"></div>
+      <p></p>
+      <time></time>
+    </article>
+  </template>
+</body>
+</html>
